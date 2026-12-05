@@ -3,8 +3,7 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { GoogleLogo } from "./GoogleLogo";
-import { SocialComingSoon } from "./SocialComingSoon";
-import { contactInfo, locations } from "../data/site-data";
+import { contactInfo, locations, socialLinks } from "../data/site-data";
 import { ConsentSettingsButton } from "./ConsentSettingsButton";
 
 export function SiteFooter() {
@@ -17,12 +16,22 @@ export function SiteFooter() {
           Ludwigshafen. Sauber, schnell und einfach.
         </p>
         <div className="socials" aria-label="Social Links">
-          <SocialComingSoon label="Instagram">
+          <a
+            href={socialLinks.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Waschbar auf Instagram"
+          >
             <Icon name="instagram" />
-          </SocialComingSoon>
-          <SocialComingSoon label="Facebook">
+          </a>
+          <a
+            href={socialLinks.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Waschbar auf Facebook"
+          >
             <Icon name="facebook" />
-          </SocialComingSoon>
+          </a>
           <a
             href={locations[0].mapsUrl}
             target="_blank"
@@ -40,6 +49,7 @@ export function SiteFooter() {
         <Link href="/ludwigshafen">Waschbar Ludwigshafen</Link>
         <Link href="/#preise">Preise</Link>
         <Link href="/rabattkarte">Mitgliedskarte</Link>
+        <Link href="/firmenkarte">Firmenkarte</Link>
         <Link href="/#ausstattung">Ausstattung</Link>
         <Link href="/#bewertungen">Bewertungen</Link>
         <Link href="/#faq">FAQ</Link>
@@ -50,6 +60,7 @@ export function SiteFooter() {
         <Link href="/#faq">Häufige Fragen</Link>
         <Link href="/#preise">Preise</Link>
         <Link href="/rabattkarte">Mitgliedskarte</Link>
+        <Link href="/firmenkarte">Für Unternehmen</Link>
         <Link href="/#ausstattung">Pet Station</Link>
         <Link href="/#ausstattung">Cleaning Station</Link>
       </div>
@@ -84,11 +95,12 @@ export function SiteFooter() {
           href="https://nuell-agentur.com/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Site made by nüll. – Agentur für Webdesign und Online-Marketing"
         >
           <span>Site made by</span>
           <Image
             src="/images/null-logo-white.png"
-            alt="nüll.com"
+            alt=""
             width={360}
             height={138}
           />

@@ -1,6 +1,8 @@
 // Auto-generated from content-queue packages on 2026-08-19. Do not hand-edit body copy here —
 // edit the source package.md and regenerate, or edit directly if the queue package has moved to published/.
 
+import { decemberPosts } from "./blog-posts-2026-12";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -3025,6 +3027,9 @@ export const blogPosts: BlogPost[] = [
 },
   },
 ];
+
+// Posts from 5 Dec 2026 (Ludwigshafen + Firmenkunden), shown first on the Ratgeber index.
+blogPosts.unshift(...decemberPosts);
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);

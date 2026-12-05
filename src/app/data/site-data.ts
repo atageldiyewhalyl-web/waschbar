@@ -76,7 +76,7 @@ export const locations: Location[] = [
     mapEmbedUrl:
       "https://maps.google.com/maps?f=q&source=s_q&hl=de&q=Waschbar%20Ludwigshafen%20GmbH&ll=49.49045,8.4376725&z=17&output=embed",
     angle:
-      "Ideal für Studierende, Wohngemeinschaften, Monteure und die wöchentliche Großwäsche für jedermann.",
+      "Ideal für Familien, Pendler und die große Wochenwäsche: Bettdecken, Handtücher und Alltagswäsche ohne Termin.",
     longAngle:
       "Waschbar Ludwigshafen bedient Familien und Pendler in Ludwigshafen am Rhein: praktisch, wenn Bettdecken, Handtücher oder der ganze Wochenwäscheberg anstehen. Moderne Maschinen, klare Preise und tägliche Öffnungszeiten von 06:00 bis 24:00 Uhr machen den Wäschetag planbar, ganz ohne Termin.",
     audienceLabel: "Familien, Pendler & Wochenwäsche",
@@ -98,6 +98,11 @@ export const contactInfo = {
   phone: "+49 176 63408783",
   phoneHref: "+4917663408783",
   email: "info@waschbar.eu",
+};
+
+export const socialLinks = {
+  instagram: "https://www.instagram.com/waschbargruppe/",
+  facebook: "https://www.facebook.com/profile.php?id=61591889612025",
 };
 
 export const trustItems: Array<[string, string]> = [
@@ -369,7 +374,7 @@ export function buildLocalBusinessJsonLd(location: Location) {
       },
     ],
     priceRange: "€€",
-    sameAs: [location.mapsUrl],
+    sameAs: [location.mapsUrl, socialLinks.instagram, socialLinks.facebook],
   };
 }
 

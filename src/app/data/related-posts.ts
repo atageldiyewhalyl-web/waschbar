@@ -1,4 +1,44 @@
 export const relatedPostSlugs: Record<string, string[]> = {
+  "waescherei-ludwigshafen-waschsalon-reinigung": [
+    "waschsalon-ludwigshafen-preise-kosten",
+    "waschsalon-ludwigshafen-familien-pendler",
+    "sb-waschsalon-erster-besuch-ablauf",
+    "bettdecke-kissen-waschen-grosse-waschmaschine",
+    "waschsalon-oder-eigene-waschmaschine-kosten",
+    "sonntags-waesche-waschen-ruhezeiten",
+  ],
+  "waschsalon-ludwigshafen-preise-kosten": [
+    "waescherei-ludwigshafen-waschsalon-reinigung",
+    "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
+    "waschsalon-oder-eigene-waschmaschine-kosten",
+    "waschsalon-ludwigshafen-familien-pendler",
+    "sb-waschsalon-erster-besuch-ablauf",
+    "bettdecke-kissen-waschen-grosse-waschmaschine",
+  ],
+  "ferienwohnung-monteurzimmer-waesche-organisieren": [
+    "gastronomie-waesche-kochjacke-schuerze-geschirrtuch-waschen",
+    "handtuecher-friseur-kosmetik-physio-waschen",
+    "weisse-waesche-grauschleier-vermeiden",
+    "bettwaesche-wechseln-wie-oft-waschen",
+    "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
+    "arbeitskleidung-waschen-monteure-handwerker",
+  ],
+  "gastronomie-waesche-kochjacke-schuerze-geschirrtuch-waschen": [
+    "ferienwohnung-monteurzimmer-waesche-organisieren",
+    "handtuecher-friseur-kosmetik-physio-waschen",
+    "arbeitskleidung-waschen-monteure-handwerker",
+    "flecken-entfernen-hausmittel-vor-waschgang",
+    "wischmopp-putzlappen-waschen",
+    "weisse-waesche-grauschleier-vermeiden",
+  ],
+  "handtuecher-friseur-kosmetik-physio-waschen": [
+    "gastronomie-waesche-kochjacke-schuerze-geschirrtuch-waschen",
+    "ferienwohnung-monteurzimmer-waesche-organisieren",
+    "handtuecher-waschen-wie-oft-temperatur",
+    "trockner-was-darf-rein-pflegesymbole",
+    "arbeitskleidung-waschen-monteure-handwerker",
+    "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
+  ],
   "hundedecke-tierdecke-waschen": [
     "bettdecke-kissen-waschen-grosse-waschmaschine",
     "waschtemperatur-30-40-60-grad-guide",
@@ -16,12 +56,12 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "waesche-trocknen-wohnung-schimmel-winter",
   ],
   "waschsalon-ludwigshafen-familien-pendler": [
+    "waschsalon-ludwigshafen-preise-kosten",
+    "waescherei-ludwigshafen-waschsalon-reinigung",
     "waschsalon-heidelberg-studierende-wg",
     "sb-waschsalon-erster-besuch-ablauf",
     "waschsalon-oder-eigene-waschmaschine-kosten",
     "babywaesche-kinderkleidung-waschen",
-    "kuscheltiere-waschen",
-    "waschsalon-finden-checkliste",
   ],
   "sb-waschsalon-erster-besuch-ablauf": [
     "waschsalon-heidelberg-studierende-wg",
@@ -32,12 +72,12 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "waschmittel-dosieren-wasserhaerte-heidelberg-ludwigshafen",
   ],
   "waschsalon-oder-eigene-waschmaschine-kosten": [
+    "waschsalon-ludwigshafen-preise-kosten",
     "sb-waschsalon-erster-besuch-ablauf",
     "wg-waesche-organisieren-waschplan",
     "waschsalon-heidelberg-studierende-wg",
     "waschmaschine-kaputt-was-tun-waschsalon",
     "waesche-trocknen-wohnung-schimmel-winter",
-    "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
   ],
   "bettdecke-kissen-waschen-grosse-waschmaschine": [
     "hundedecke-tierdecke-waschen",
@@ -102,6 +142,8 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
   ],
   "arbeitskleidung-waschen-monteure-handwerker": [
+    "gastronomie-waesche-kochjacke-schuerze-geschirrtuch-waschen",
+    "ferienwohnung-monteurzimmer-waesche-organisieren",
     "flecken-entfernen-hausmittel-vor-waschgang",
     "wischmopp-putzlappen-waschen",
     "funktionskleidung-sportkleidung-waschen",
@@ -127,6 +169,7 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "arbeitskleidung-waschen-monteure-handwerker",
   ],
   "handtuecher-waschen-wie-oft-temperatur": [
+    "handtuecher-friseur-kosmetik-physio-waschen",
     "waschtemperatur-30-40-60-grad-guide",
     "bettwaesche-wechseln-wie-oft-waschen",
     "trockner-was-darf-rein-pflegesymbole",
@@ -157,6 +200,7 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "hundedecke-tierdecke-waschen",
   ],
   "wischmopp-putzlappen-waschen": [
+    "gastronomie-waesche-kochjacke-schuerze-geschirrtuch-waschen",
     "waschtemperatur-30-40-60-grad-guide",
     "hundedecke-tierdecke-waschen",
     "flecken-entfernen-hausmittel-vor-waschgang",

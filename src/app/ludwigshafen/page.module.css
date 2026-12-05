@@ -1,0 +1,1941 @@
+/* Waschbar Ludwigshafen – mobile first, desktop from 960px.
+   Every section uses --lu-edge as its side margin, the same as the header,
+   so text, photos and buttons line up with the logo and the header button. */
+
+.page {
+  --lu-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --lu-navy: #061c49;
+  --lu-navy-2: #0b2a66;
+  --lu-blue: #2f76ff;
+  --lu-blue-strong: #1262ff;
+  --lu-sky: #8fb8ff;
+  --lu-soft: #f2f6fd;
+  --lu-line: #dce6f4;
+  --lu-muted: #5b6b8a;
+  --lu-green: #19a565;
+  --lu-edge: 20px;
+  --lu-gap: 12px;
+
+  background: #fff;
+  color: var(--lu-navy);
+}
+
+/* globals.css paints every `.site-shell > section` light on phones
+   (`.site-shell > section:not(.mobile-static-hero)`, specificity 0,2,1).
+   The doubled class below (0,3,0) keeps this page's own section colours. */
+.page.page > .hero,
+.page.page > .visit {
+  background: var(--lu-navy);
+}
+
+.page.page > .block,
+.page.page > .intro {
+  background: #fff;
+}
+
+.page.page > .blockTinted {
+  background: var(--lu-soft);
+}
+
+.page.page > .cardBand {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(135deg, var(--lu-blue) 0%, var(--lu-blue-strong) 55%, #0a46c9 100%);
+}
+
+/* ---------- Buttons ---------- */
+
+.btnPrimary,
+.btnGlass,
+.btnWhite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btnPrimary {
+  background: var(--lu-blue);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(47, 118, 255, 0.35);
+}
+
+.btnGlass {
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+.btnWhite {
+  background: #fff;
+  color: var(--lu-navy);
+}
+
+.btnPrimary :global(.icon),
+.btnGlass :global(.icon),
+.btnWhite :global(.icon) {
+  width: 20px;
+  height: 20px;
+  color: currentColor;
+}
+
+.btnPrimary:active,
+.btnGlass:active,
+.btnWhite:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .btnPrimary:hover {
+    background: var(--lu-blue-strong);
+  }
+  .btnGlass:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .btnWhite:hover {
+    background: #eaf1ff;
+  }
+}
+
+.btnPrimary:focus-visible,
+.btnWhite:focus-visible,
+.ratingRow:focus-visible,
+.scoreBox:focus-visible,
+.more a:focus-visible,
+.faqItem summary:focus-visible {
+  outline: 3px solid var(--lu-blue);
+  outline-offset: 3px;
+}
+
+.btnGlass:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  /* full screen below the fixed 96px mobile header */
+  min-height: calc(100svh - 96px);
+  overflow: hidden;
+  background: var(--lu-navy);
+  color: #fff;
+  isolation: isolate;
+}
+
+.heroPicture,
+.heroPicture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroPicture {
+  z-index: -2;
+}
+
+/* Phones: the portrait photo fills the whole hero; only a light tint sits behind the text */
+.heroPicture img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(6, 28, 73, 0) 38%, rgba(6, 28, 73, 0.5) 60%, rgba(6, 28, 73, 0.72) 100%);
+}
+
+.heroCopy {
+  width: 100%;
+  padding: 120px var(--lu-edge) 28px;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--lu-navy);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(6, 28, 73, 0.18);
+}
+
+.liveDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lu-blue);
+}
+
+.liveBadge[data-open="true"] .liveDot {
+  background: var(--lu-green);
+  box-shadow: 0 0 0 4px rgba(25, 165, 101, 0.18);
+}
+
+.liveBadge[data-open="false"] .liveDot {
+  background: #e0533d;
+}
+
+.heroMain {
+  min-width: 0;
+}
+
+.heroKicker {
+  margin: 0 0 10px;
+  color: #cfe0ff;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0;
+  /* the global h1 rule breaks long words; keep "Ludwigshafen" whole */
+  overflow-wrap: normal;
+  word-break: keep-all;
+  font-size: clamp(40px, 12vw, 76px);
+  font-weight: 850;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+}
+
+.heroTitle,
+.heroLead,
+.heroKicker,
+.ratingRow {
+  text-shadow: 0 2px 16px rgba(6, 28, 73, 0.55), 0 1px 2px rgba(6, 28, 73, 0.45);
+}
+
+.heroLead {
+  max-width: 34ch;
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.heroLead strong {
+  color: #fff;
+}
+
+.ratingRow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+}
+
+.ratingRow strong {
+  color: #fff;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #f5b400;
+}
+
+.heroActions {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Mobile action bar: hidden until the hero buttons scroll away */
+.stickyHidden :global(.mobile-sticky-actions),
+.stickyShown :global(.mobile-sticky-actions) {
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.stickyHidden :global(.mobile-sticky-actions) {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Facts band (continues the hero navy) ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+  padding: 8px var(--lu-edge) 28px;
+  list-style: none;
+  background: var(--lu-navy);
+  color: #fff;
+}
+
+.facts li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.facts li:nth-child(even) {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.facts strong {
+  font-size: clamp(30px, 8.5vw, 56px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.facts span {
+  color: var(--lu-sky);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* ---------- Section scaffolding ---------- */
+
+.block,
+.blockTinted {
+  padding: 64px var(--lu-edge);
+}
+
+.blockTinted {
+  background: var(--lu-soft);
+}
+
+.head,
+.headLight {
+  margin-bottom: 32px;
+}
+
+.headKicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: var(--lu-blue);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+.headTitle {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(30px, 8vw, 72px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.headLight .headTitle {
+  color: #fff;
+}
+
+/* ---------- Section heading with a lead paragraph beside it ---------- */
+
+.headRow {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.headRow .head {
+  margin-bottom: 0;
+}
+
+.headLead {
+  max-width: 52ch;
+  margin: 10px 0 0;
+  color: var(--lu-muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ---------- Intro (main SEO text) ---------- */
+
+.intro {
+  display: grid;
+  gap: 20px;
+  padding: 48px var(--lu-edge) 52px;
+  border-bottom: 1px solid var(--lu-line);
+}
+
+.introTitle {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(28px, 7.6vw, 68px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.introBody {
+  display: grid;
+  gap: 14px;
+}
+
+.introBody p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--lu-muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.introBody strong {
+  color: var(--lu-navy);
+}
+
+.introBody .introLead {
+  color: var(--lu-navy);
+  font-size: clamp(17px, 4.6vw, 26px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.introBody .introNote {
+  padding: 14px 16px;
+  border-left: 3px solid var(--lu-blue);
+  border-radius: 0 14px 14px 0;
+  background: var(--lu-soft);
+  color: var(--lu-navy);
+}
+
+/* ---------- 07 Tips ---------- */
+
+.tipGrid {
+  display: grid;
+  gap: 28px;
+}
+
+.tip {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 2px solid var(--lu-navy);
+}
+
+.tip h3 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.tip p {
+  margin: 0;
+  color: var(--lu-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.tip a {
+  justify-self: start;
+  margin-top: 6px;
+  color: var(--lu-blue);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+@media (hover: hover) {
+  .tip a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ---------- 01 Price board ---------- */
+
+.priceBoard {
+  display: grid;
+  gap: var(--lu-gap);
+}
+
+.priceTile,
+.priceTileFeatured {
+  position: relative;
+  display: grid;
+  /* phones: label column left, big price right */
+  /* phones: size + name on one line, then the big price with its unit beside it */
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top    name"
+    "amount unit"
+    "note   note"
+    "more   more";
+  align-items: center;
+  column-gap: 12px;
+  padding: 20px 20px 18px;
+  border-radius: 24px;
+  background: var(--lu-soft);
+  /* visible so the terminal pop-up can reach outside the tile */
+  overflow: visible;
+  outline: none;
+}
+
+.priceTileFeatured {
+  background: var(--lu-navy);
+  color: #fff;
+}
+
+.priceTop {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.priceSize {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.priceTag {
+  /* desktop only: on phones the note already says it */
+  display: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--lu-blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.priceName {
+  grid-area: name;
+  justify-self: end;
+  margin: 0;
+  text-align: right;
+  color: var(--lu-muted);
+  font-size: 15px;
+}
+
+.priceTileFeatured .priceName,
+.priceTileFeatured .priceUnit,
+.priceTileFeatured .priceNote {
+  color: var(--lu-sky);
+}
+
+.priceAmount {
+  grid-area: amount;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 14px 0 0;
+  font-size: clamp(46px, 13.5vw, 128px);
+  font-weight: 850;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceAmount small {
+  align-self: flex-end;
+  margin: 0 2px 0.1em 0;
+  font-size: 0.24em;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.priceAmount span {
+  margin-top: 0.08em;
+  font-size: 0.36em;
+  letter-spacing: 0;
+}
+
+.priceUnit {
+  grid-area: unit;
+  align-self: end;
+  justify-self: end;
+  margin: 0 0 4px;
+  text-align: right;
+  color: var(--lu-muted);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.priceNote {
+  grid-area: note;
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(6, 28, 73, 0.12);
+  color: var(--lu-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.priceTileFeatured .priceNote {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.priceFoot {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0 0;
+  color: var(--lu-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.priceFoot strong {
+  color: var(--lu-navy);
+}
+
+.priceFoot :global(.icon) {
+  margin-top: 1px;
+  color: var(--lu-green);
+}
+
+/* Terminal screen: tap-to-open on phones, hover pop-up on desktop */
+
+.programMore {
+  grid-area: more;
+  margin-top: 14px;
+}
+
+.programMore summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lu-blue);
+  font-size: 15px;
+  font-weight: 750;
+  list-style: none;
+  cursor: pointer;
+}
+
+.priceTileFeatured .programMore summary {
+  color: var(--lu-sky);
+}
+
+.programMore summary::-webkit-details-marker {
+  display: none;
+}
+
+.programMore summary::after {
+  content: "+";
+  font-size: 18px;
+}
+
+.programMore[open] summary::after {
+  content: "–";
+}
+
+.programShotInline,
+.programShot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.programShotInline {
+  margin-top: 12px;
+}
+
+.programShotInline img,
+.programShot img {
+  object-fit: contain;
+}
+
+.programPopLeft,
+.programPopRight {
+  display: none;
+}
+
+/* ---------- 02 Steps with real photos ---------- */
+
+.stepGrid {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #dfe7f4;
+}
+
+.stepImage img {
+  object-fit: cover;
+}
+
+.stepNumber {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 4px 24px rgba(6, 28, 73, 0.55);
+}
+
+.stepCard h3 {
+  margin: 18px 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.stepCard p {
+  margin: 0;
+  color: var(--lu-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------- 03 Membership band ---------- */
+
+.cardBand {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(135deg, var(--lu-blue) 0%, var(--lu-blue-strong) 55%, #0a46c9 100%);
+  color: #fff;
+}
+
+.cardBandInner {
+  display: grid;
+  gap: 8px;
+  padding: 56px var(--lu-edge) 60px;
+}
+
+/* Card cut-out over a faint "10 %" with a round sticker on its corner */
+.cardVisual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 8px 0 24px;
+}
+
+.cardGhost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.12);
+  font-size: clamp(150px, 48vw, 420px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cardGhost span {
+  font-size: 0.45em;
+}
+
+.cardImage {
+  position: relative;
+  width: min(100%, 720px);
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 30px 40px rgba(4, 22, 70, 0.45)) drop-shadow(0 8px 12px rgba(4, 22, 70, 0.25));
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+.cardImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cardSticker {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: clamp(92px, 26vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--lu-blue-strong);
+  box-shadow: 0 14px 30px rgba(4, 22, 70, 0.3);
+  transform: rotate(10deg);
+}
+
+.cardSticker strong {
+  font-size: clamp(24px, 7vw, 40px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.cardSticker small {
+  margin-top: 4px;
+  color: var(--lu-navy);
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(-4.5deg) translateY(-10px); }
+}
+
+.cardBandCopy .headKicker {
+  color: #fff;
+}
+
+
+.cardBandCopy h2 {
+  margin: 0;
+  font-size: clamp(32px, 8vw, 60px);
+  font-weight: 850;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.cardBandCopy > p {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.cardBandRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.cardBandChip {
+  display: grid;
+  padding: 12px 16px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.cardBandChip strong {
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.cardBandChip small {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+/* ---------- 04 What you can wash ---------- */
+
+.washGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 74%;
+  gap: var(--lu-gap);
+  margin: 0 calc(var(--lu-edge) * -1);
+  padding: 0 var(--lu-edge) 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--lu-edge);
+  scrollbar-width: none;
+}
+
+.washGrid::-webkit-scrollbar {
+  display: none;
+}
+
+.washCard {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--lu-soft);
+  scroll-snap-align: start;
+}
+
+.washCard img {
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.washCaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 60px 20px 20px;
+  background: linear-gradient(180deg, transparent, rgba(6, 28, 73, 0.88));
+  color: #fff;
+}
+
+.washCaption h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.washCaption p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+}
+
+@media (hover: hover) {
+  .washCard:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- Business customers band (navy sibling of the Mitgliedskarte band) ---------- */
+
+.bizBand {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 46%, rgba(47, 118, 255, 0.42), transparent 42%),
+    var(--lu-navy);
+  color: #fff;
+}
+
+.page.page > .bizBand {
+  background:
+    radial-gradient(circle at 78% 46%, rgba(47, 118, 255, 0.42), transparent 42%),
+    var(--lu-navy);
+}
+
+.bizInner {
+  display: grid;
+  gap: 8px;
+  padding: 56px var(--lu-edge) 60px;
+}
+
+/* phones: card first, like the Mitgliedskarte band */
+.bizVisual {
+  order: -1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 8px 0 24px;
+}
+
+.bizCard {
+  width: min(100%, 860px);
+  transform: rotate(5deg);
+  filter: drop-shadow(0 30px 40px rgba(0, 8, 30, 0.55)) drop-shadow(0 8px 12px rgba(0, 8, 30, 0.3));
+  animation: bizFloat 6s ease-in-out infinite;
+}
+
+.bizCard img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bizSticker {
+  position: absolute;
+  top: 0;
+  left: 6%;
+  display: grid;
+  place-items: center;
+  width: clamp(92px, 26vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lu-blue);
+  color: #fff;
+  font-size: clamp(12px, 3.4vw, 17px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(0, 8, 30, 0.4);
+  transform: rotate(-10deg);
+}
+
+@keyframes bizFloat {
+  0%, 100% { transform: rotate(5deg) translateY(0); }
+  50% { transform: rotate(3.5deg) translateY(-10px); }
+}
+
+.bizCopy .headKicker {
+  color: var(--lu-sky);
+}
+
+.bizCopy h2 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(32px, 8vw, 60px);
+  font-weight: 850;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.bizCopy > p:not(:first-child) {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.bizCopy > .bizFor {
+  margin-top: 12px;
+  color: var(--lu-sky);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.bizActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.bizLink {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .bizLink:hover {
+    text-decoration-color: #fff;
+  }
+}
+
+.bizLink:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- 05 Visit: photo + navy panel ---------- */
+
+.visit {
+  display: grid;
+  background: var(--lu-navy);
+  color: #fff;
+}
+
+.visitPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.visitPhoto img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.visitPanel {
+  padding: 48px var(--lu-edge) 56px;
+}
+
+.visitPanel .headKicker {
+  color: var(--lu-sky);
+}
+
+.visitAddress {
+  margin: 0;
+  font-size: clamp(34px, 9vw, 64px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  hyphens: manual;
+}
+
+.visitAddress span {
+  display: block;
+  margin-top: 12px;
+  color: var(--lu-sky);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.visitText {
+  max-width: 52ch;
+  margin: 20px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.visitList {
+  display: grid;
+  margin: 28px 0 0;
+}
+
+.visitList > div {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.visitList dt {
+  color: var(--lu-sky);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.visitList dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.visitList a {
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.visitActions {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+/* ---------- 06 Reviews + gallery ---------- */
+
+.reviewHead {
+  display: grid;
+  gap: 8px;
+}
+
+.scoreBox {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--lu-soft);
+}
+
+/* Google "G" in a white circle, so it reads on light and dark backgrounds */
+.scoreGoogle,
+.ratingGoogle {
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.scoreGoogle {
+  width: 30px;
+  height: 30px;
+  padding: 10px;
+  box-shadow: 0 4px 14px rgba(6, 28, 73, 0.1);
+}
+
+.ratingGoogle {
+  width: 14px;
+  height: 14px;
+  padding: 4px;
+}
+
+.scoreBox > strong {
+  font-size: 64px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.scoreBox > span {
+  display: grid;
+  gap: 6px;
+  color: var(--lu-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 70%;
+  gap: var(--lu-gap);
+  margin: 0 calc(var(--lu-edge) * -1);
+  padding: 0 var(--lu-edge) 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--lu-edge);
+  scrollbar-width: none;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.galleryItem {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--lu-soft);
+  scroll-snap-align: start;
+}
+
+.galleryItem img {
+  object-fit: cover;
+}
+
+/* ---------- 07 FAQ ---------- */
+
+.faqLayout {
+  display: grid;
+}
+
+.faqList {
+  display: grid;
+  border-top: 1px solid var(--lu-line);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--lu-line);
+}
+
+.faqItem summary {
+  position: relative;
+  padding: 22px 48px 22px 0;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem summary::before,
+.faqItem summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 16px;
+  height: 2px;
+  background: var(--lu-blue);
+  transition: transform 200ms ease;
+}
+
+.faqItem summary::after {
+  transform: rotate(90deg);
+}
+
+.faqItem[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.faqItem p {
+  max-width: 62ch;
+  margin: 0 0 22px;
+  color: var(--lu-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ---------- More links ---------- */
+
+.more {
+  display: grid;
+  border-top: 1px solid var(--lu-line);
+}
+
+.more a {
+  display: grid;
+  gap: 4px;
+  padding: 26px var(--lu-edge);
+  border-bottom: 1px solid var(--lu-line);
+  transition: background-color 160ms ease;
+}
+
+.more small {
+  color: var(--lu-blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.more strong {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.more span {
+  color: var(--lu-muted);
+  font-size: 15px;
+}
+
+@media (hover: hover) {
+  .more a:hover {
+    background: var(--lu-soft);
+  }
+}
+
+/* ========== ≥ 600px ========== */
+
+@media (min-width: 600px) {
+  .page {
+    --lu-edge: 32px;
+  }
+
+  .heroActions,
+  .visitActions {
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+
+  .washGrid {
+    grid-auto-columns: 42%;
+  }
+
+  .gallery {
+    grid-auto-columns: 40%;
+  }
+}
+
+/* ========== ≥ 960px: desktop ========== */
+
+@media (min-width: 960px) {
+  .page {
+    /* matches .topbar padding in globals.css */
+    --lu-edge: clamp(42px, 6vw, 128px);
+    --lu-gap: 20px;
+  }
+
+  /* Hero: full screen below the 98px header, text along the bottom edge */
+  .hero {
+    min-height: calc(100vh - 98px);
+  }
+
+  .hero::before {
+    background: linear-gradient(0deg, rgba(6, 28, 73, 0.94) 0%, rgba(6, 28, 73, 0.78) 30%, rgba(6, 28, 73, 0.35) 50%, rgba(6, 28, 73, 0) 66%);
+  }
+
+  .heroPicture img {
+    bottom: 0;
+    height: 100%;
+    object-position: 50% 38%;
+  }
+
+  .heroCopy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 48px;
+    padding: 0 var(--lu-edge) clamp(48px, 8vh, 96px);
+  }
+
+  .heroSide {
+    display: grid;
+    justify-items: end;
+    gap: 18px;
+    padding-bottom: 6px;
+  }
+
+  .heroSide .ratingRow,
+  .heroSide .heroActions {
+    margin-top: 0;
+  }
+
+  .heroTitle {
+    font-size: clamp(56px, 5.6vw, 112px);
+  }
+
+  .heroLead {
+    max-width: 46ch;
+    font-size: clamp(18px, 1.15vw, 22px);
+    text-wrap: pretty;
+  }
+
+  /* Facts: four columns in one row, same edges as everything else */
+  .facts {
+    grid-template-columns: repeat(4, 1fr);
+    padding-top: 0;
+    padding-bottom: 56px;
+  }
+
+  .facts li,
+  .facts li:nth-child(even) {
+    padding: 28px 0 0 28px;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .facts li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .facts span {
+    font-size: 15px;
+  }
+
+  /* Sections */
+  .block,
+  .blockTinted {
+    padding: clamp(96px, 10vw, 160px) var(--lu-edge);
+  }
+
+  .head,
+  .headLight {
+    margin-bottom: 56px;
+  }
+
+  /* Heading left, lead paragraph right, sharing a baseline */
+  .headRow {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 64px;
+    margin-bottom: 56px;
+  }
+
+  .headLead {
+    justify-self: end;
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  /* Intro: big heading left, body text right */
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 72px;
+    padding: clamp(96px, 10vw, 160px) var(--lu-edge);
+  }
+
+  .introHead {
+    position: sticky;
+    top: 130px;
+    align-self: start;
+  }
+
+  .introBody {
+    gap: 22px;
+  }
+
+  .introBody p {
+    font-size: 18px;
+  }
+
+  .introBody .introLead {
+    font-size: clamp(24px, 1.7vw, 30px);
+  }
+
+  /* Tips: three columns */
+  .tipGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .tip h3 {
+    font-size: 26px;
+  }
+
+  .tip p {
+    font-size: 17px;
+  }
+
+  /* Prices: three tall tiles */
+  .priceBoard {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .priceTile,
+  .priceTileFeatured {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas: "top" "name" "amount" "unit" "note" "more";
+    justify-items: start;
+    align-items: start;
+    min-height: 460px;
+    padding: 32px;
+    border-radius: 28px;
+  }
+
+  .priceTag {
+    display: inline-block;
+  }
+
+  .priceName,
+  .priceUnit {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .priceName {
+    margin-top: 4px;
+  }
+
+  .priceUnit {
+    margin: 10px 0 0;
+  }
+
+  /* Desktop with a mouse: the terminal screen pops out beside the tile */
+  @media (hover: hover) {
+    .programMore {
+      display: none;
+    }
+
+    .programPopLeft,
+    .programPopRight {
+      position: absolute;
+      top: 50%;
+      z-index: 30;
+      display: grid;
+      gap: 12px;
+      width: min(420px, 30vw);
+      margin: 0;
+      padding: 14px;
+      border-radius: 22px;
+      background: #fff;
+      color: var(--lu-navy);
+      box-shadow: 0 34px 80px rgba(6, 28, 73, 0.28), 0 0 0 1px rgba(6, 28, 73, 0.06);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 220ms ease;
+    }
+
+    .programPopRight {
+      left: calc(100% - 40px);
+      transform: translate(-12px, -50%) scale(0.97);
+    }
+
+    .programPopLeft {
+      right: calc(100% - 40px);
+      transform: translate(12px, -50%) scale(0.97);
+    }
+
+    .programPopLeft figcaption,
+    .programPopRight figcaption {
+      display: grid;
+      gap: 2px;
+      padding: 4px 6px 0;
+    }
+
+    .programPopLeft figcaption span,
+    .programPopRight figcaption span {
+      color: var(--lu-blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .programPopLeft figcaption strong,
+    .programPopRight figcaption strong {
+      font-size: 18px;
+    }
+
+    .priceTile:hover,
+    .priceTile:focus-within,
+    .priceTile:focus-visible,
+    .priceTileFeatured:hover,
+    .priceTileFeatured:focus-within,
+    .priceTileFeatured:focus-visible {
+      z-index: 20;
+    }
+
+    .priceTile:hover > figure,
+    .priceTile:focus-visible > figure,
+    .priceTileFeatured:hover > figure,
+    .priceTileFeatured:focus-visible > figure {
+      opacity: 1;
+      transform: translate(0, -50%) scale(1);
+    }
+  }
+
+  .priceAmount {
+    align-self: end;
+    padding-top: 64px;
+    font-size: clamp(96px, 8vw, 150px);
+  }
+
+  .priceFoot {
+    margin-top: 28px;
+    font-size: 17px;
+  }
+
+  /* Steps */
+  .stepGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--lu-gap);
+  }
+
+  .stepImage {
+    aspect-ratio: 1 / 1;
+    border-radius: 28px;
+  }
+
+  .stepNumber {
+    left: 24px;
+    bottom: 18px;
+    font-size: 96px;
+  }
+
+  .stepCard h3 {
+    margin-top: 24px;
+    font-size: 26px;
+  }
+
+  .stepCard p {
+    max-width: 36ch;
+    font-size: 17px;
+  }
+
+  /* Membership band: giant figure left, copy right */
+  .cardBandInner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 64px;
+    padding: clamp(96px, 9vw, 150px) var(--lu-edge);
+  }
+
+  .cardVisual {
+    padding: 24px 0;
+  }
+
+  .cardSticker {
+    top: 4%;
+    right: 2%;
+  }
+
+  /* What you can wash: four across */
+  .washGrid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .washCard {
+    border-radius: 28px;
+  }
+
+  /* Business band: copy left, card right (mirrors the Mitgliedskarte band) */
+  .bizInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 64px;
+    padding: clamp(96px, 9vw, 150px) var(--lu-edge);
+  }
+
+  .bizVisual {
+    order: 0;
+    padding: 24px 0;
+  }
+
+  .bizSticker {
+    top: 4%;
+    left: 2%;
+  }
+
+  /* Visit: photo half, panel half */
+  .visit {
+    grid-template-columns: 1fr 1fr;
+    min-height: 760px;
+  }
+
+  .visitPhoto {
+    aspect-ratio: auto;
+  }
+
+  .visitPanel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 96px var(--lu-edge) 96px clamp(48px, 6vw, 112px);
+  }
+
+  .visitList {
+    max-width: 560px;
+  }
+
+  /* Reviews: heading left, score right; gallery as a bento grid */
+  .reviewHead {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+
+  .reviewHead .head {
+    margin-bottom: 0;
+  }
+
+  .scoreBox {
+    margin-bottom: 0;
+    padding: 22px 28px;
+  }
+
+  .scoreBox > strong {
+    font-size: 80px;
+  }
+
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, clamp(220px, 19vw, 340px));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .galleryItem {
+    aspect-ratio: auto;
+    border-radius: 28px;
+  }
+
+  .galleryItem[data-index="0"] {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* FAQ: heading left, questions right */
+  .faqLayout .headTitle {
+    max-width: 12ch;
+    font-size: clamp(40px, 4vw, 64px);
+  }
+
+  .faqLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .faqLayout .head {
+    position: sticky;
+    top: 130px;
+  }
+
+  .faqItem summary {
+    padding: 28px 56px 28px 0;
+    font-size: 21px;
+  }
+
+  /* More: three columns across the full width */
+  .more {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .more a {
+    padding: 40px 32px 44px;
+    border-bottom: 0;
+  }
+
+  .more a:first-child {
+    padding-left: var(--lu-edge);
+  }
+
+  .more a + a {
+    border-left: 1px solid var(--lu-line);
+  }
+
+  .more strong {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardImage,
+  .bizCard {
+    animation: none;
+  }
+
+  .btnPrimary,
+  .btnGlass,
+  .btnWhite,
+  .washCard img,
+  .cardImage,
+  .faqItem summary::before,
+  .faqItem summary::after {
+    transition: none;
+  }
+}
+
+/* ========== Phones: centred section headings ==========
+   Label, heading and lead paragraph sit centred above each section's content.
+   Desktop keeps the editorial layout (heading left, lead or score right).
+   The split panels (membership band, directions) keep their own alignment. */
+
+@media (max-width: 959px) {
+  .head,
+  .headLight,
+  .headRow,
+  .introHead,
+  .reviewHead {
+    text-align: center;
+  }
+
+  .head .headKicker,
+  .headLight .headKicker,
+  .introHead .headKicker {
+    justify-content: center;
+  }
+
+  .head .headTitle,
+  .headLight .headTitle,
+  .introTitle {
+    margin-inline: auto;
+  }
+
+  .headRow,
+  .reviewHead {
+    justify-items: center;
+  }
+
+  .headLead {
+    margin-inline: auto;
+  }
+
+  .reviewHead .scoreBox {
+    justify-self: center;
+  }
+
+  .introBody .introLead {
+    text-align: center;
+  }
+
+  .bizCopy {
+    text-align: center;
+  }
+
+  .bizCopy .headKicker {
+    justify-content: center;
+  }
+
+  .bizCopy h2,
+  .bizCopy > p:not(:first-child) {
+    margin-inline: auto;
+  }
+
+  .bizActions {
+    justify-content: center;
+  }
+
+  /* sticker on the card's top-right corner so it never covers the logo */
+  .bizSticker {
+    left: auto;
+    right: 0;
+    top: -6px;
+    width: 86px;
+    font-size: 12px;
+    transform: rotate(10deg);
+  }
+
+  /* the open-now badge moves to the top of the photo so it never covers the WASH sign */
+  .heroCopy .liveBadge {
+    position: absolute;
+    top: 16px;
+    left: var(--lu-edge);
+    margin: 0;
+  }
+
+  /* the address line would sit on the machines; the address is in the Anfahrt section */
+  .heroKicker {
+    display: none;
+  }
+
+  .ratingRow {
+    flex-wrap: nowrap;
+    gap: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .ratingRow .stars svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Site type system: lead and descriptive copy in Geist Mono (as on the homepage and /rabattkarte) */
+.headLead,
+.introBody .introLead,
+.introBody p,
+.stepCard p,
+.tip p,
+.faqItem p,
+.visitText,
+.cardBandCopy > p,
+.bizCopy > p:not(.bizFor),
+.priceFoot,
+.heroLead {
+  font-family: var(--lu-mono);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.heroLead strong,
+.introBody strong,
+.priceFoot strong {
+  font-weight: 700;
+}
+
+.introBody .introLead {
+  font-weight: 500;
+  line-height: 1.6;
+}

@@ -44,6 +44,9 @@ export function MobileNav() {
           <Link href="/rabattkarte" onClick={close}>
             Mitgliedskarte
           </Link>
+          <Link href="/firmenkarte" onClick={close}>
+            Firmenkunden
+          </Link>
           <Link href="/ratgeber" onClick={close}>
             Ratgeber
           </Link>

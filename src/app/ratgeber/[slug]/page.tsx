@@ -159,23 +159,43 @@ export default async function BlogPostPage({
 
           <div className="ratgeber-article-body">{blocksWithImage}</div>
 
-          <div className="ratgeber-cta-band">
-            <div>
-              <p className="section-kicker">Mitgliedskarte</p>
-              <h2>Regelmäßig waschen? Jetzt sparen.</h2>
-              <p>
-                10 % Rabatt auf jeden Einkauf. Zeitlich begrenzt mit 6,50 € Startguthaben beim Kauf der Karte.
-              </p>
+          {post.category === "Firmenkunden" ? (
+            <div className="ratgeber-cta-band">
+              <div>
+                <p className="section-kicker">Firmenkarte</p>
+                <h2>Wäsche für Ihren Betrieb? Mit der Firmenkarte.</h2>
+                <p>
+                  Ihr Team wäscht in Ludwigshafen oder Heidelberg und bezahlt mit der Karte Ihres Betriebs. Persönliches Angebot auf Anfrage.
+                </p>
+              </div>
+              <div className="ratgeber-cta-actions">
+                <Link className="button button-primary" href="/firmenkarte#anfrage">
+                  Angebot anfragen <Icon name="mail" />
+                </Link>
+                <Link className="button button-outline" href="/firmenkarte">
+                  Firmenkarte ansehen <Icon name="card" />
+                </Link>
+              </div>
             </div>
-            <div className="ratgeber-cta-actions">
-              <Link className="button button-primary" href="/rabattkarte">
-                Mitgliedskarte ansehen <Icon name="card" />
-              </Link>
-              <Link className="button button-outline" href="/heidelberg">
-                Standorte finden <Icon name="pin" />
-              </Link>
+          ) : (
+            <div className="ratgeber-cta-band">
+              <div>
+                <p className="section-kicker">Mitgliedskarte</p>
+                <h2>Regelmäßig waschen? Jetzt sparen.</h2>
+                <p>
+                  10 % Rabatt auf jeden Einkauf. Zeitlich begrenzt mit 6,50 € Startguthaben beim Kauf der Karte.
+                </p>
+              </div>
+              <div className="ratgeber-cta-actions">
+                <Link className="button button-primary" href="/rabattkarte">
+                  Mitgliedskarte ansehen <Icon name="card" />
+                </Link>
+                <Link className="button button-outline" href={post.category === "Ludwigshafen" ? "/ludwigshafen" : "/heidelberg"}>
+                  Standorte finden <Icon name="pin" />
+                </Link>
+              </div>
             </div>
-          </div>
+          )}
         </article>
 
         {relatedPosts.length > 0 && (

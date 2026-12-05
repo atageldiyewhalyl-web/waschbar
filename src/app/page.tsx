@@ -24,6 +24,7 @@ import {
   mobilePriceTeasers,
   contactInfo,
   faqs,
+  socialLinks,
 } from "./data/site-data";
 
 export const dynamic = "force-static";
@@ -60,7 +61,11 @@ function JsonLd() {
         department: locations.map((location) => ({
           "@id": `${absoluteUrl(location.href)}#business`,
         })),
-        sameAs: locations.map((location) => location.mapsUrl),
+        sameAs: [
+          ...locations.map((location) => location.mapsUrl),
+          socialLinks.instagram,
+          socialLinks.facebook,
+        ],
       },
       {
         "@type": "WebSite",
