@@ -380,6 +380,19 @@
   text-wrap: pretty;
 }
 
+/* Inline links in section leads (used on the Heidelberg page) */
+.headLead a {
+  color: var(--lu-blue-strong);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(18, 98, 255, 0.35);
+  text-underline-offset: 3px;
+}
+
+.headLead a:hover {
+  text-decoration-color: var(--lu-blue-strong);
+}
+
 /* ---------- Intro (main SEO text) ---------- */
 
 .intro {
@@ -1470,6 +1483,12 @@
     position: sticky;
     top: 130px;
     align-self: start;
+  }
+
+  /* The heading column is under half the width here: scale with it so long city names
+     ("Ludwigshafen", "Heidelberg,") never break mid-word on 960–1400px screens. */
+  .introTitle {
+    font-size: clamp(40px, 4.6vw, 68px);
   }
 
   .introBody {

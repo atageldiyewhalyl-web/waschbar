@@ -31,9 +31,9 @@ export const dynamic = "force-static";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Waschsalon Heidelberg & Ludwigshafen | Waschbar",
+  title: "Waschsalon Heidelberg & Ludwigshafen, 6–24 Uhr | Waschbar",
   description:
-    "Waschbar ist dein moderner SB Waschsalon in Heidelberg und Ludwigshafen. Waschen, trocknen und große Wäsche täglich von 06:00 bis 24:00 Uhr.",
+    "SB-Waschsalon in Heidelberg und Ludwigshafen: waschen ab 4,50 €, 15-kg-Maschinen für Bettdecken, Waschmittel gratis. Täglich 6–24 Uhr, ohne Termin.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Waschsalon Heidelberg & Ludwigshafen | Waschbar",
@@ -266,7 +266,11 @@ export default function Home() {
           </h2>
           <p>
             Waschbar ist dein moderner Selbstbedienungs-Waschsalon in
-            Heidelberg und Ludwigshafen. An beiden Standorten erwarten dich
+            Heidelberg und Ludwigshafen: der{" "}
+            <Link href="/heidelberg">Waschsalon Heidelberg</Link> in der
+            Rohrbacher Str. 83-85 und der{" "}
+            <Link href="/ludwigshafen">Waschsalon Ludwigshafen</Link> in der
+            Prinzregentenstraße 60. An beiden Standorten erwarten dich
             leistungsstarke Waschmaschinen und Trockner sowie faire Preise
             und Self-Service. Ideal für Studierende, Wohngemeinschaften,
             Monteure und die wöchentliche Großwäsche für jedermann. Kein
@@ -304,8 +308,8 @@ export default function Home() {
                     ))}
                   </div>
                   <div className="location-actions">
-                    <Link href={location.href} aria-label={`${location.name} ansehen`}>
-                      Standort ansehen
+                    <Link href={location.href}>
+                      Waschsalon {location.city} ansehen
                     </Link>
                     <a
                       href={location.mapsUrl}

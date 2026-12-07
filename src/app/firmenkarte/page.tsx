@@ -118,7 +118,8 @@ function JsonLd() {
       { "@type": "City", name: "Mannheim" },
     ],
     provider: locations.map((location) => ({
-      "@type": "SelfServiceLaundry",
+      "@type": "DryCleaningOrLaundry",
+      "@id": absoluteUrl(`${location.href}#business`),
       name: location.name,
       address: {
         "@type": "PostalAddress",

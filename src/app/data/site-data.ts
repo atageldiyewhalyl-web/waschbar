@@ -334,9 +334,25 @@ export function reviewsForLocation(locationIndex: number): Review[] {
 export function buildLocalBusinessJsonLd(location: Location) {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.waschbar.eu").replace(/\/$/, "");
 
+  // Prices as on the store terminal (30–60° without pre-wash; 90°, pre-wash and wool cost more).
+  const offers = [
+    { name: "Waschgang 7-kg-Maschine", price: "4.50", unitText: "pro Waschgang" },
+    { name: "Waschgang 15-kg-Maschine (XXL)", price: "9.00", unitText: "pro Waschgang" },
+    { name: "Trockner", price: "2.00", unitText: "pro 10 Minuten" },
+  ];
+  const amenities = [
+    "Selbstbedienung ohne Termin",
+    "Waschmaschinen mit 7 kg und 15 kg",
+    "Trockner",
+    "Waschmittel und Weißspüler inklusive",
+    ...(location.hasPetStation ? ["Pet Station für Tierdecken"] : []),
+    ...(location.hasCleaningStation ? ["Cleaning Station für Wischmopps und Putztücher"] : []),
+  ];
+
   return {
     "@context": "https://schema.org",
-    "@type": ["SelfServiceLaundry", "LocalBusiness"],
+    // DryCleaningOrLaundry is the schema.org LocalBusiness subtype for laundries and laundromats.
+    "@type": "DryCleaningOrLaundry",
     "@id": `${siteUrl}${location.href}#business`,
     branchOf: { "@id": `${siteUrl}/#organization` },
     name: location.name,
@@ -373,7 +389,29 @@ export function buildLocalBusinessJsonLd(location: Location) {
         closes: "24:00",
       },
     ],
-    priceRange: "€€",
+    priceRange: "ab 4,50 €",
+    currenciesAccepted: "EUR",
+    hasMap: location.mapsUrl,
+    areaServed: { "@type": "City", name: location.addressLocality },
+    amenityFeature: amenities.map((name) => ({
+      "@type": "LocationFeatureSpecification",
+      name,
+      value: true,
+    })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `Preise Waschbar ${location.city}`,
+      itemListElement: offers.map((offer) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: offer.name },
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: offer.price,
+          priceCurrency: "EUR",
+          unitText: offer.unitText,
+        },
+      })),
+    },
     sameAs: [location.mapsUrl, socialLinks.instagram, socialLinks.facebook],
   };
 }
