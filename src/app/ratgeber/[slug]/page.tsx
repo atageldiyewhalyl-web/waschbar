@@ -7,8 +7,9 @@ import { Icon } from "../../components/Icon";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { blogPosts, getBlogPost } from "../../data/blog-posts";
+import { answerBoxes } from "../../data/answer-boxes";
 import { relatedPostSlugs } from "../../data/related-posts";
-import { renderMarkdown } from "../../lib/markdown";
+import { renderInline, renderMarkdown } from "../../lib/markdown";
 import { estimateReadingMinutes } from "../../lib/reading-time";
 import { absoluteUrl } from "../../seo";
 
@@ -95,6 +96,7 @@ export default async function BlogPostPage({
   }
 
   const minutes = estimateReadingMinutes(post.bodyMarkdown);
+  const answerBox = answerBoxes[post.slug];
   const blocks = renderMarkdown(post.bodyMarkdown);
   const relatedSlugs = relatedPostSlugs[post.slug] ?? [];
   const relatedPosts = relatedSlugs
@@ -146,6 +148,38 @@ export default async function BlogPostPage({
               {post.author} · {dateLabel} · {minutes} Min. Lesezeit
             </p>
           </header>
+
+          {answerBox && (
+            <aside className="ratgeber-answer" aria-labelledby="kurz-beantwortet">
+              <p className="ratgeber-answer-kicker" id="kurz-beantwortet">
+                Kurz beantwortet
+              </p>
+              <p className="ratgeber-answer-question">{answerBox.question}</p>
+              <p className="ratgeber-answer-text">{renderInline(answerBox.answer, "answer")}</p>
+              {answerBox.points && (
+                <ul className="ratgeber-answer-points">
+                  {answerBox.points.map((point, index) => (
+                    <li key={point.slice(0, 24)}>{renderInline(point, `answer-point-${index}`)}</li>
+                  ))}
+                </ul>
+              )}
+              {answerBox.cta && (
+                <div className="ratgeber-answer-cta">
+                  <p>
+                    <strong>{answerBox.cta.title}</strong> {answerBox.cta.copy}
+                  </p>
+                  <div className="ratgeber-answer-links">
+                    <Link href="/heidelberg">
+                      <Icon name="pin" /> Waschsalon Heidelberg
+                    </Link>
+                    <Link href="/ludwigshafen">
+                      <Icon name="pin" /> Waschsalon Ludwigshafen
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </aside>
+          )}
 
           <div className="ratgeber-article-hero">
             <Image

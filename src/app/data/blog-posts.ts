@@ -432,8 +432,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "sonntags-waesche-waschen-ruhezeiten",
     title: "Sonntags Wäsche waschen: Was erlaubt ist und wo es ohne Ärger geht",
-    titleTag: "Sonntags Wäsche waschen: Was erlaubt ist & Alternativen",
-    metaDescription: "Darf man sonntags Wäsche waschen? Was Hausordnung, Mietvertrag und Ruhezeiten sagen und wo du an Sonn- und Feiertagen ohne Ärger waschen kannst.",
+    titleTag: "Sonntags Wäsche waschen: Erlaubt? Ruhezeiten & Uhrzeiten",
+    metaDescription: "Sonntags waschen ist nicht verboten. Es zählen Hausordnung und Mietvertrag, Nachtruhe meist 22–6 Uhr. Was in der Waschküche gilt und wo du sonntags wäschst.",
     category: "Waschsalon-Ratgeber",
     author: "Waschbar Team",
     date: "2026-10-24",
@@ -452,12 +452,12 @@ export const blogPosts: BlogPost[] = [
           "@type": "BlogPosting",
           "@id": "https://www.waschbar.eu/ratgeber/sonntags-waesche-waschen-ruhezeiten#article",
           "headline": "Sonntags Wäsche waschen: Was erlaubt ist und wo es ohne Ärger geht",
-          "description": "Darf man sonntags Wäsche waschen? Was Hausordnung, Mietvertrag und Ruhezeiten sagen und wo du an Sonn- und Feiertagen ohne Ärger waschen kannst.",
+          "description": "Sonntags waschen ist nicht verboten. Es zählen Hausordnung und Mietvertrag, Nachtruhe meist 22–6 Uhr. Was in der Waschküche gilt und wo du sonntags wäschst.",
           "image": [
             "https://www.waschbar.eu/images/waschbar-location-heidelberg-premium.webp"
           ],
           "datePublished": "2026-10-24",
-          "dateModified": "2026-10-24",
+          "dateModified": "2026-12-07",
           "author": {
             "@id": "https://www.waschbar.eu/#organization"
           },
@@ -1318,8 +1318,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
     title: "Wie viel Wäsche passt in eine 7-kg- und 15-kg-Waschmaschine?",
-    titleTag: "Wie viel Wäsche passt in 7 kg und 15 kg? Gewichte",
-    metaDescription: "Wie viel Wäsche passt in eine 7-kg- und 15-kg-Waschmaschine? Gewichte von Jeans, Handtüchern und Bettwäsche, Beladungstipps und die passende Trommelwahl.",
+    titleTag: "7-kg-Waschmaschine: Wie viel Wäsche passt rein? Tabelle",
+    metaDescription: "In 7 kg passen ca. 8–10 Jeans, 10–12 Duschtücher oder 4–5 Bettwäsche-Sets. Mit Gewichtstabelle von T-Shirt bis Bettdecke, Handbreit-Regel und 15-kg-Vergleich.",
     category: "Waschsalon-Ratgeber",
     author: "Waschbar Team",
     date: "2026-10-24",
@@ -1338,12 +1338,12 @@ export const blogPosts: BlogPost[] = [
           "@type": "BlogPosting",
           "@id": "https://www.waschbar.eu/ratgeber/wie-viel-waesche-passt-in-7-kg-15-kg-trommel#article",
           "headline": "Wie viel Wäsche passt in eine 7-kg- und 15-kg-Waschmaschine?",
-          "description": "Wie viel Wäsche passt in eine 7-kg- und 15-kg-Waschmaschine? Gewichte von Jeans, Handtüchern und Bettwäsche, Beladungstipps und die passende Trommelwahl.",
+          "description": "In 7 kg passen ca. 8–10 Jeans, 10–12 Duschtücher oder 4–5 Bettwäsche-Sets. Mit Gewichtstabelle von T-Shirt bis Bettdecke, Handbreit-Regel und 15-kg-Vergleich.",
           "image": [
             "https://www.waschbar.eu/images/waschbar-faq-wash-wall-real.webp"
           ],
           "datePublished": "2026-10-24",
-          "dateModified": "2026-10-24",
+          "dateModified": "2026-12-07",
           "author": {
             "@id": "https://www.waschbar.eu/#organization"
           },
@@ -1867,9 +1867,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "kuscheldecke-plaid-waschen",
-    title: "Kuscheldecke waschen: So bleiben Fleece, Wolle und Plaid weich",
-    titleTag: "Kuscheldecke waschen: Fleece, Wolle & Plaid richtig pflegen",
-    metaDescription: "Kuscheldecke und Plaid waschen: Temperatur je Material, Fleece ohne Weichspüler, Wolldecke schonend, Trocknen ohne Pilling und wann die große Trommel hilft.",
+    title: "Kuscheldecke waschen: Programm, Temperatur und Trockner je nach Material",
+    titleTag: "Kuscheldecke waschen: Welches Programm & wie viel Grad?",
+    metaDescription: "Fleece & Mikroplüsch bei 30–40 °C ohne Weichspüler, Baumwolle 40–60 °C, Wolle nur im Wollprogramm. Darf die Decke in den Trockner? Die Tabelle je Material.",
     category: "Waschsalon-Ratgeber",
     author: "Waschbar Team",
     date: "2026-10-24",
@@ -1887,13 +1887,13 @@ export const blogPosts: BlogPost[] = [
         {
           "@type": "BlogPosting",
           "@id": "https://www.waschbar.eu/ratgeber/kuscheldecke-plaid-waschen#article",
-          "headline": "Kuscheldecke waschen: So bleiben Fleece, Wolle und Plaid weich",
-          "description": "Kuscheldecke und Plaid waschen: Temperatur je Material, Fleece ohne Weichspüler, Wolldecke schonend, Trocknen ohne Pilling und wann die große Trommel hilft.",
+          "headline": "Kuscheldecke waschen: Programm, Temperatur und Trockner je nach Material",
+          "description": "Fleece & Mikroplüsch bei 30–40 °C ohne Weichspüler, Baumwolle 40–60 °C, Wolle nur im Wollprogramm. Darf die Decke in den Trockner? Die Tabelle je Material.",
           "image": [
             "https://www.waschbar.eu/images/waschbar-use-bedding-generated.webp"
           ],
           "datePublished": "2026-10-24",
-          "dateModified": "2026-10-24",
+          "dateModified": "2026-12-07",
           "author": {
             "@id": "https://www.waschbar.eu/#organization"
           },
@@ -2194,8 +2194,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "hundedecke-tierdecke-waschen",
     title: "Hundedecke & Tierdecke waschen: Wie oft, wie viel Grad – und wohin damit?",
-    titleTag: "Hundedecke waschen: Wie oft, wie viel Grad, wohin damit?",
-    metaDescription: "Hundedecke waschen: wie oft, welche Temperatur, wie du Haare vorher rausbekommst – und warum die Pet Station im Waschsalon die hygienischere Wahl ist.",
+    titleTag: "Hundedecke waschen: Wie viel Grad & welches Waschmittel?",
+    metaDescription: "Hundedecke richtig waschen: alle 1–2 Wochen, meist 30–40 °C, Baumwolle auch 60 °C. Haare vorher raus, kein Weichspüler, das passende Waschmittel.",
     category: "Waschsalon-Ratgeber",
     author: "Waschbar Team",
     date: "2026-09-02",
@@ -2214,10 +2214,10 @@ export const blogPosts: BlogPost[] = [
           "@type": "Article",
           "@id": "https://www.waschbar.eu/ratgeber/hundedecke-tierdecke-waschen#article",
           "headline": "Hundedecke & Tierdecke waschen: Wie oft, wie viel Grad – und wohin damit?",
-          "description": "Hundedecke waschen: wie oft, welche Temperatur, wie du Haare vorher rausbekommst – und warum die Pet Station im Waschsalon die hygienischere Wahl ist.",
+          "description": "Hundedecke richtig waschen: alle 1–2 Wochen, meist 30–40 °C, Baumwolle auch 60 °C. Haare vorher raus, kein Weichspüler, das passende Waschmittel.",
           "inLanguage": "de",
           "datePublished": "2026-09-02",
-          "dateModified": "2026-09-02",
+          "dateModified": "2026-12-07",
           "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://www.waschbar.eu/ratgeber/hundedecke-tierdecke-waschen"
@@ -2673,9 +2673,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "bettdecke-kissen-waschen-grosse-waschmaschine",
-    title: "Bettdecke & Kissen waschen: Wann reicht die eigene Maschine nicht mehr?",
-    titleTag: "Bettdecke waschen: Wie oft, Programm, welche Trommel?",
-    metaDescription: "Bettdecke waschen leicht gemacht: wie oft, welches Programm, welche Temperatur – und warum die eigene Maschine oft zu klein ist. Jetzt lesen.",
+    title: "Bettdecke waschen: Welches Programm, wie viel Grad und welche Maschine?",
+    titleTag: "Bettdecke waschen: Welches Programm & wie viel Grad?",
+    metaDescription: "Bettdecke waschen: Schonprogramm, 30–60 °C laut Etikett, max. 600 Touren. Passt sie in 7, 8 oder 9 kg? Plus Trocknen und wann die 15-kg-Maschine hilft.",
     category: "Waschsalon-Ratgeber",
     author: "Waschbar Team",
     date: "2026-08-19",
@@ -2692,11 +2692,11 @@ export const blogPosts: BlogPost[] = [
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Bettdecke & Kissen waschen: Wann reicht die eigene Maschine nicht mehr?",
-      "description": "Bettdecke waschen leicht gemacht: wie oft, welches Programm, welche Temperatur – und warum die eigene Maschine oft zu klein ist. Jetzt lesen.",
+      "headline": "Bettdecke waschen: Welches Programm, wie viel Grad und welche Maschine?",
+      "description": "Bettdecke waschen: Schonprogramm, 30–60 °C laut Etikett, max. 600 Touren. Passt sie in 7, 8 oder 9 kg? Plus Trocknen und wann die 15-kg-Maschine hilft.",
       "image": ["https://www.waschbar.eu/images/waschbar-use-bedding-generated.webp"],
       "datePublished": "2026-08-19",
-      "dateModified": "2026-08-19",
+      "dateModified": "2026-12-07",
       "author": { "@id": "https://www.waschbar.eu/#organization" },
       "publisher": { "@id": "https://www.waschbar.eu/#organization" },
       "mainEntityOfPage": {
@@ -2764,8 +2764,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "waschtemperatur-30-40-60-grad-guide",
     title: "Waschtemperatur-Guide: 30, 40 oder 60 Grad — was wirklich nötig ist",
-    titleTag: "Waschtemperatur-Guide: 30, 40 oder 60 Grad waschen?",
-    metaDescription: "Bei welcher Temperatur waschen? Unser Guide zeigt, wann 30, 40 oder 60 Grad wirklich nötig sind – mit Tabelle, Beispielen und Spartipps.",
+    titleTag: "Bei wie viel Grad waschen? 30, 40 oder 60 Grad (Tabelle)",
+    metaDescription: "30 Grad für Alltagswäsche, 40 für stärker Getragenes und Weißes, 60 für Handtücher und Spüllappen: die Waschtemperatur-Tabelle mit Beispielen und Spartipps.",
     category: "Waschsalon-Ratgeber",
     author: "Waschbar Team",
     date: "2026-08-19",
@@ -2783,10 +2783,10 @@ export const blogPosts: BlogPost[] = [
     {
       "@type": "BlogPosting",
       "headline": "Waschtemperatur-Guide: 30, 40 oder 60 Grad — was wirklich nötig ist",
-      "description": "Bei welcher Temperatur waschen? Unser Guide zeigt, wann 30, 40 oder 60 Grad wirklich nötig sind – mit Tabelle, Beispielen und Spartipps.",
+      "description": "30 Grad für Alltagswäsche, 40 für stärker Getragenes und Weißes, 60 für Handtücher und Spüllappen: die Waschtemperatur-Tabelle mit Beispielen und Spartipps.",
       "image": ["https://www.waschbar.eu/images/waschbar-program-7kg.webp"],
       "datePublished": "2026-08-19",
-      "dateModified": "2026-08-19",
+      "dateModified": "2026-12-07",
       "inLanguage": "de-DE",
       "author": { "@id": "https://www.waschbar.eu/#organization" },
       "publisher": { "@id": "https://www.waschbar.eu/#organization" },

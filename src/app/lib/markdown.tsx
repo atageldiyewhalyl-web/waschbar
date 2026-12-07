@@ -8,7 +8,7 @@ function slugify(text: string): string {
     .replace(/\s+/g, "-");
 }
 
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+export function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   const pattern = /\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\)/g;
   let lastIndex = 0;
