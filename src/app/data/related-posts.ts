@@ -89,11 +89,11 @@ export const relatedPostSlugs: Record<string, string[]> = {
   ],
   "waschtemperatur-30-40-60-grad-guide": [
     "bettdecke-kissen-waschen-grosse-waschmaschine",
-    "flecken-entfernen-hausmittel-vor-waschgang",
-    "wg-waesche-organisieren-waschplan",
-    "handtuecher-waschen-wie-oft-temperatur",
+    "weisse-waesche-grauschleier-vermeiden",
     "funktionskleidung-sportkleidung-waschen",
     "wollpullover-wolle-waschen-waschmaschine",
+    "babywaesche-kinderkleidung-waschen",
+    "flecken-entfernen-hausmittel-vor-waschgang",
   ],
   "flecken-entfernen-hausmittel-vor-waschgang": [
     "waschtemperatur-30-40-60-grad-guide",
@@ -115,6 +115,9 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "waschsalon-oder-eigene-waschmaschine-kosten",
     "sb-waschsalon-erster-besuch-ablauf",
     "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
+    "waschsalon-finden-checkliste",
+    "waesche-trocknen-wohnung-schimmel-winter",
+    "trockner-was-darf-rein-pflegesymbole",
   ],
   "waesche-trocknen-wohnung-schimmel-winter": [
     "trockner-was-darf-rein-pflegesymbole",
@@ -133,8 +136,11 @@ export const relatedPostSlugs: Record<string, string[]> = {
   ],
   "sonntags-waesche-waschen-ruhezeiten": [
     "waesche-trocknen-wohnung-schimmel-winter",
+    "waschsalon-finden-checkliste",
     "wg-waesche-organisieren-waschplan",
+    "trockner-was-darf-rein-pflegesymbole",
     "waschsalon-heidelberg-studierende-wg",
+    "waschmaschine-kaputt-was-tun-waschsalon",
   ],
   "waschmittel-dosieren-wasserhaerte-heidelberg-ludwigshafen": [
     "weisse-waesche-grauschleier-vermeiden",
@@ -173,16 +179,24 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "waschtemperatur-30-40-60-grad-guide",
     "bettwaesche-wechseln-wie-oft-waschen",
     "trockner-was-darf-rein-pflegesymbole",
+    "weisse-waesche-grauschleier-vermeiden",
+    "waschmittel-dosieren-wasserhaerte-heidelberg-ludwigshafen",
   ],
   "waesche-sortieren-farbe-temperatur": [
     "waschtemperatur-30-40-60-grad-guide",
+    "weisse-waesche-grauschleier-vermeiden",
     "funktionskleidung-sportkleidung-waschen",
+    "waschmittel-dosieren-wasserhaerte-heidelberg-ludwigshafen",
+    "babywaesche-kinderkleidung-waschen",
     "wg-waesche-organisieren-waschplan",
   ],
   "wie-viel-waesche-passt-in-7-kg-15-kg-trommel": [
     "sb-waschsalon-erster-besuch-ablauf",
-    "bettwaesche-wechseln-wie-oft-waschen",
     "bettdecke-kissen-waschen-grosse-waschmaschine",
+    "waschmittel-dosieren-wasserhaerte-heidelberg-ludwigshafen",
+    "daunenjacke-waschen-waschmaschine",
+    "bettwaesche-wechseln-wie-oft-waschen",
+    "waesche-sortieren-farbe-temperatur",
   ],
   "weisse-waesche-grauschleier-vermeiden": [
     "waschtemperatur-30-40-60-grad-guide",
@@ -208,12 +222,18 @@ export const relatedPostSlugs: Record<string, string[]> = {
   "kuscheldecke-plaid-waschen": [
     "bettdecke-kissen-waschen-grosse-waschmaschine",
     "wollpullover-wolle-waschen-waschmaschine",
+    "trockner-was-darf-rein-pflegesymbole",
+    "kuscheltiere-waschen",
     "schlafsack-waschen-daune-kunstfaser",
+    "waesche-trocknen-wohnung-schimmel-winter",
   ],
   "bettwaesche-wechseln-wie-oft-waschen": [
     "bettdecke-kissen-waschen-grosse-waschmaschine",
     "waschtemperatur-30-40-60-grad-guide",
     "weisse-waesche-grauschleier-vermeiden",
+    "gardinen-vorhaenge-waschen",
+    "waschmittel-dosieren-wasserhaerte-heidelberg-ludwigshafen",
+    "trockner-was-darf-rein-pflegesymbole",
   ],
   "wollpullover-wolle-waschen-waschmaschine": [
     "waschtemperatur-30-40-60-grad-guide",

@@ -157,6 +157,33 @@ const tips = [
     href: "/ratgeber/hundedecke-tierdecke-waschen",
     link: "Tierdecken richtig waschen",
   },
+  {
+    title: "Babykleidung waschen",
+    copy: [
+      "Neue Babykleidung wäschst du vor dem ersten Tragen einmal, auch wenn sie frisch aus dem Laden kommt. Im Alltag reichen für Bodys und Strampler meist 40 Grad mit mildem Waschmittel.",
+      "Mullwindeln und Spucktücher vertragen eher 60 Grad. Weichspüler und stark parfümierte Produkte lässt du weg.",
+    ],
+    href: "/ratgeber/babywaesche-kinderkleidung-waschen",
+    link: "Babykleidung richtig waschen",
+  },
+  {
+    title: "Arbeitskleidung nach der Schicht",
+    copy: [
+      "Arbeitskleidung gehört nicht zur Alltagswäsche: Öl, Staub und Fett brauchen die passende Temperatur und eine eigene Ladung.",
+      "Weil Waschbar Ludwigshafen bis 24 Uhr geöffnet hat, klappt das auch nach Feierabend. Warnschutz und Funktionsstoffe bitte ohne Weichspüler.",
+    ],
+    href: "/ratgeber/arbeitskleidung-waschen-monteure-handwerker",
+    link: "Arbeitskleidung richtig waschen",
+  },
+  {
+    title: "Wäsche trocknen ohne Schimmel",
+    copy: [
+      "Nasse Wäsche bringt beim Trocknen viel Feuchtigkeit in die Raumluft. Im Winter, wenn die Fenster meist zu sind, steigt damit das Risiko für Schimmel.",
+      "Mit dem Trockner im Waschsalon ist die Wäsche meist in 20 bis 30 Minuten trocken und kommt gar nicht erst feucht nach Hause.",
+    ],
+    href: "/ratgeber/waesche-trocknen-wohnung-schimmel-winter",
+    link: "Wäsche trocknen im Winter",
+  },
 ];
 
 const faqs = [
