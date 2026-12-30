@@ -47,6 +47,7 @@ const topics: Array<{ title: string; slugs: string[] }> = [
     title: "Decken, Betten & große Teile",
     slugs: [
       "bettdecke-kissen-waschen-grosse-waschmaschine",
+      "matratzenschoner-topper-waschen",
       "kuscheldecke-plaid-waschen",
       "hundedecke-tierdecke-waschen",
       "bettwaesche-wechseln-wie-oft-waschen",

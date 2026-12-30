@@ -10,6 +10,20 @@ export type AnswerBox = {
 };
 
 export const answerBoxes: Record<string, AnswerBox> = {
+  "matratzenschoner-topper-waschen": {
+    question: "Bei wie viel Grad wäscht man einen Matratzenschoner?",
+    answer:
+      "Das hängt vom Material ab: **Baumwolle, Frottee und Baumwoll-Molton** meist bei **60 Grad**, Schoner mit **wasserdichter Membran** und Kunstfaser meist bei **40 Grad**. Das Pflegeetikett hat immer Vorrang. Kein Weichspüler.",
+    points: [
+      "**Wie oft?** Etwa alle 4 bis 8 Wochen, häufiger bei Allergie, kleinen Kindern oder Haustieren im Bett.",
+      "**Trockner?** Nur wenn das Etikett es erlaubt, dann bei niedriger Temperatur. Erst wieder aufziehen, wenn er komplett trocken ist.",
+      "**Topper?** Meist nur den abnehmbaren Bezug waschen. Der Schaumkern wird nur gelüftet.",
+    ],
+    cta: {
+      title: "Großer Matratzenschoner oder dicker Topperbezug?",
+      copy: "Die 15-kg-Maschinen bei Waschbar geben großen Teilen Platz, Trockner stehen direkt daneben. Täglich 6–24 Uhr, ohne Termin.",
+    },
+  },
   "bettdecke-kissen-waschen-grosse-waschmaschine": {
     question: "Welches Programm für die Bettdecke?",
     answer:

@@ -1,4 +1,12 @@
 export const relatedPostSlugs: Record<string, string[]> = {
+  "matratzenschoner-topper-waschen": [
+    "bettdecke-kissen-waschen-grosse-waschmaschine",
+    "bettwaesche-wechseln-wie-oft-waschen",
+    "wie-viel-waesche-passt-in-7-kg-15-kg-trommel",
+    "trockner-was-darf-rein-pflegesymbole",
+    "waesche-trocknen-wohnung-schimmel-winter",
+    "ferienwohnung-monteurzimmer-waesche-organisieren",
+  ],
   "waescherei-ludwigshafen-waschsalon-reinigung": [
     "waschsalon-ludwigshafen-preise-kosten",
     "waschsalon-ludwigshafen-familien-pendler",
@@ -80,9 +88,9 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "waesche-trocknen-wohnung-schimmel-winter",
   ],
   "bettdecke-kissen-waschen-grosse-waschmaschine": [
+    "matratzenschoner-topper-waschen",
     "hundedecke-tierdecke-waschen",
     "waschtemperatur-30-40-60-grad-guide",
-    "waschsalon-oder-eigene-waschmaschine-kosten",
     "gardinen-vorhaenge-waschen",
     "daunenjacke-waschen-waschmaschine",
     "schlafsack-waschen-daune-kunstfaser",
@@ -228,10 +236,10 @@ export const relatedPostSlugs: Record<string, string[]> = {
     "waesche-trocknen-wohnung-schimmel-winter",
   ],
   "bettwaesche-wechseln-wie-oft-waschen": [
+    "matratzenschoner-topper-waschen",
     "bettdecke-kissen-waschen-grosse-waschmaschine",
     "waschtemperatur-30-40-60-grad-guide",
     "weisse-waesche-grauschleier-vermeiden",
-    "gardinen-vorhaenge-waschen",
     "waschmittel-dosieren-wasserhaerte-heidelberg-ludwigshafen",
     "trockner-was-darf-rein-pflegesymbole",
   ],

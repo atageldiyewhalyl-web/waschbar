@@ -155,6 +155,15 @@ const tips = [
     link: "Bettdecke richtig waschen",
   },
   {
+    title: "Matratzenschoner und Topper waschen",
+    copy: [
+      "Ein großer Matratzenschoner oder ein dicker Topperbezug braucht Platz in der Trommel. Sonst wird er schlecht gespült, und nass ist er zu sperrig für viele Haushaltsmaschinen.",
+      "In der 15-kg-Maschine bei Waschbar Heidelberg hat das Teil Raum, danach trocknest du direkt vor Ort. Das Pflegeetikett sagt, bei wie viel Grad gewaschen wird.",
+    ],
+    href: "/ratgeber/matratzenschoner-topper-waschen",
+    link: "Matratzenschoner richtig waschen",
+  },
+  {
     title: "Arbeitskleidung nach der Schicht",
     copy: [
       "Arbeitskleidung gehört nicht zur Alltagswäsche: Öl, Staub und Fett brauchen die passende Temperatur und eine eigene Ladung.",

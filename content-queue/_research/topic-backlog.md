@@ -217,7 +217,7 @@ _Last updated: 2026-10-24_
 - score: 5 — status: pending
 
 ## Matratzenschoner & Topper waschen
-- primary_kw: matratzenschoner waschen — angle: große Teile, 15-kg-Trommel — score: 5 — status: pending
+- primary_kw: matratzenschoner waschen — angle: große Teile, 15-kg-Trommel — score: 5 — status: written:2026-12-30
 
 ## Waschsalon + Stadtteil-Seiten (Rohrbach, Weststadt, Bergheim / Friesenheim, Mitte, Hemshof)
 - intent: local — Nur schreiben, wenn echte Anfahrts-/Parkdetails vom Betreiber geliefert werden (nichts erfinden) — score: 7 — status: needs-client-input
