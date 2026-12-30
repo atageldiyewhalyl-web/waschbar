@@ -140,6 +140,15 @@ const tips = [
     link: "Bettdecke & Kissen richtig waschen",
   },
   {
+    title: "Matratzenschoner und Topper waschen",
+    copy: [
+      "Große Matratzenschoner und Topperbezüge füllen die Maschine zuhause oft randvoll. Dann wird der Stoff nicht richtig gespült und trocknet in der Wohnung nur langsam.",
+      "Bei Waschbar Ludwigshafen wäschst du solche Teile selbst in der 15-kg-Maschine und trocknest sie vor Ort. Temperatur und Trockner richtest du nach dem Pflegeetikett.",
+    ],
+    href: "/ratgeber/matratzenschoner-topper-waschen",
+    link: "Matratzenschoner & Topper waschen",
+  },
+  {
     title: "Waschsalon oder eigene Waschmaschine?",
     copy: [
       "Eine eigene Waschmaschine kostet Anschaffung, Strom, Wasser, Waschmittel und Platz in der Wohnung. Wer wenig wäscht oder keinen Anschluss hat, fährt im Waschsalon oft günstiger.",

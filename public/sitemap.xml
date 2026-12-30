@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.waschbar.eu/ratgeber</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://www.waschbar.eu/ratgeber/bettdecke-kissen-waschen-grosse-waschmaschine</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -206,7 +206,7 @@
   </url>
   <url>
     <loc>https://www.waschbar.eu/ratgeber/bettwaesche-wechseln-wie-oft-waschen</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -245,5 +245,11 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.waschbar.eu/ratgeber/matratzenschoner-topper-waschen</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

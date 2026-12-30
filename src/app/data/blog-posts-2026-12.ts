@@ -1,16 +1,20 @@
 // Ratgeber posts from 5 Dec 2026: two Ludwigshafen location posts and three posts for business customers
 // (Firmenkarte). Facts used: prices from the Ludwigshafen payment terminal, detergent included, opening hours
 // 06–24 daily, 7 kg / 15 kg machines, Pet + Cleaning Station, Firmenkarte "persönliches Angebot auf Anfrage".
+// 30 Dec 2026: Matratzenschoner & Topper waschen (self-service, 15 kg drum, Mitgliedskarte).
 import type { BlogPost } from "./blog-posts";
 
 const SITE = "https://www.waschbar.eu";
 const DATE = "2026-12-05";
 
 type Faq = { q: string; a: string };
+type HowToStep = { name: string; text: string };
 
 type Draft = Omit<BlogPost, "schema" | "author" | "date" | "bodyMarkdown"> & {
   body: string;
   faqs: Faq[];
+  date?: string;
+  howto?: { name: string; steps: HowToStep[] };
 };
 
 function faqMarkdown(faqs: Faq[]) {
@@ -19,7 +23,45 @@ function faqMarkdown(faqs: Faq[]) {
 
 function build(d: Draft): BlogPost {
   const url = `${SITE}/ratgeber/${d.slug}`;
+  const date = d.date ?? DATE;
   const bodyMarkdown = d.body.replace("{{FAQ}}", faqMarkdown(d.faqs)).trim();
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: d.title,
+      description: d.metaDescription,
+      image: [`${SITE}${d.heroImage}`],
+      datePublished: date,
+      dateModified: date,
+      author: { "@id": `${SITE}/#organization` },
+      publisher: { "@id": `${SITE}/#organization` },
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      inLanguage: "de-DE",
+    },
+  ];
+  if (d.howto) {
+    graph.push({
+      "@type": "HowTo",
+      "@id": `${url}#howto`,
+      name: d.howto.name,
+      step: d.howto.steps.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.name,
+        text: step.text,
+      })),
+    });
+  }
+  graph.push({
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: d.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  });
   return {
     slug: d.slug,
     title: d.title,
@@ -27,7 +69,7 @@ function build(d: Draft): BlogPost {
     metaDescription: d.metaDescription,
     category: d.category,
     author: "Waschbar Team",
-    date: DATE,
+    date,
     primaryKeyword: d.primaryKeyword,
     secondaryKeywords: d.secondaryKeywords,
     intent: d.intent,
@@ -38,30 +80,7 @@ function build(d: Draft): BlogPost {
     bodyMarkdown,
     schema: {
       "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "BlogPosting",
-          "@id": `${url}#article`,
-          headline: d.title,
-          description: d.metaDescription,
-          image: [`${SITE}${d.heroImage}`],
-          datePublished: DATE,
-          dateModified: DATE,
-          author: { "@id": `${SITE}/#organization` },
-          publisher: { "@id": `${SITE}/#organization` },
-          mainEntityOfPage: { "@type": "WebPage", "@id": url },
-          inLanguage: "de-DE",
-        },
-        {
-          "@type": "FAQPage",
-          "@id": `${url}#faq`,
-          mainEntity: d.faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: { "@type": "Answer", text: faq.a },
-          })),
-        },
-      ],
+      "@graph": graph,
     },
   };
 }
@@ -598,5 +617,221 @@ Dunkle, farbechte Handtücher beim Friseur, gründliches Waschen bei 60 °C gege
   ],
 });
 
+// ---------------------------------------------------------------------------
+// 30 Dec 2026: Matratzenschoner & Topper waschen
+// ---------------------------------------------------------------------------
+
+const matratzenschoner = build({
+  slug: "matratzenschoner-topper-waschen",
+  title: "Matratzenschoner & Topper waschen: Temperatur, Trockner und die richtige Maschine",
+  titleTag: "Matratzenschoner waschen: Grad, Trockner & große Maschine",
+  metaDescription:
+    "Matratzenschoner waschen: Temperatur je Material, Trockner-Regeln und wie oft. Große Schoner und Topper-Bezüge passen in die 15-kg-Maschine bei Waschbar.",
+  category: "Waschsalon-Ratgeber",
+  date: "2026-12-30",
+  primaryKeyword: "matratzenschoner waschen",
+  secondaryKeywords: [
+    "topper waschen",
+    "topper bezug waschen",
+    "matratzenschoner waschen wie oft",
+    "matratzenschoner trockner",
+    "molton waschen",
+    "matratzenauflage waschen",
+    "matratzenschoner temperatur",
+    "topper bezug trockner",
+  ],
+  intent: "informational",
+  heroImage: "/images/waschbar-use-bedding-generated.webp",
+  heroImageAlt: "Weiße Bettdecke, Kissen und Handtücher vor Waschmaschinen",
+  bodyImage: "/images/waschbar-faq-dryers-real.webp",
+  bodyImageAlt: "Trocknerwand mit DRY-Schriftzug im Waschbar Waschsalon",
+  body: `Der **Matratzenschoner** ist die Schicht, an die kaum jemand denkt. Dabei liegt er jede Nacht zwischen dir und der Matratze und sammelt Schweiß, Hautschuppen und Staub. Die meisten Schoner dürfen in die Waschmaschine. Die Temperatur hängt vom Material ab, und große Größen brauchen Platz in der Trommel.
+
+In diesem Ratgeber erfährst du, bei wie viel Grad du einen Matratzenschoner wäschst, wie oft das sinnvoll ist, ob er in den Trockner darf und was beim Topper gilt. Meist wäschst du dort nur den Bezug. Große Schoner und dicke Topperbezüge passen in die 15-kg-Maschine bei Waschbar.
+
+## Pflegeetikett zuerst: Welcher Matratzenschoner liegt bei dir?
+
+Bevor du den Schoner in die Trommel legst, lies das Pflegeetikett. Dort stehen die Höchsttemperatur, ob der Trockner erlaubt ist und ob du bleichen darfst. **Das Pflegeetikett hat immer Vorrang.** Fehlt es, wäschst du vorsichtig bei 40 Grad und lässt den Schoner an der Luft trocknen.
+
+Typische Arten:
+
+- **Molton:** eine dicke, flauschige Unterlage, oft aus Baumwolle. Sie nimmt viel Feuchtigkeit auf und braucht lange zum Trocknen.
+- **Frottee und Baumwolle:** robust, ähnlich wie ein dickes Handtuch, oft mit Spanngummi.
+- **Gesteppt:** eine dünne Wattierung zwischen zwei Stofflagen, meist mit Gummizug an den Ecken.
+- **Wasserdicht mit Membran:** eine dünne PU-Schicht schützt die Matratze vor Nässe. Diese Schoner sind empfindlicher gegen Hitze und Weichspüler.
+- **Noppen:** kleine Noppen auf der Unterseite halten den Schoner auf der Matratze. Die Noppen selbst sind kein Waschhindernis, das Etikett entscheidet.
+
+Welche Temperatur grundsätzlich zu welchem Textil passt, steht im [Waschtemperatur-Guide](/ratgeber/waschtemperatur-30-40-60-grad-guide).
+
+## Matratzenschoner waschen: Temperatur und Programm je Material
+
+Die Temperatur richtet sich nach Stoff und Beschichtung. Diese Tabelle ist eine Orientierung. Steht auf dem Etikett etwas anderes, gilt das Etikett.
+
+| Typ | Temperatur | Hinweise | Trockner |
+|---|---|---|---|
+| Baumwolle / Frottee | meist 60 °C | robust, wie ein dickes Handtuch | wenn Etikett erlaubt |
+| Molton (Baumwolle) | 40–60 °C laut Etikett | dick, braucht lange zum Trocknen | niedrige Temperatur |
+| Wasserdicht (PU-Membran) | meist max. 40 °C | kein Weichspüler, keine Chlorbleiche, nicht bügeln | niedrige Temperatur oder Luft |
+| Kunstfaser / Mikrofaser | meist 40 °C | schonend schleudern | niedrige Temperatur |
+| Bambus / Viskose | 30–40 °C | Schonprogramm | eher an der Luft |
+
+Dosiere das Waschmittel sparsam. Bleibt Schaum zurück, starte einen extra Spülgang. Bei Membran-Schonern schleuderst du moderat.
+
+Bei Waschbar sind **Waschmittel und Weißspüler inklusive**. Du musst nichts Eigenes mitbringen.
+
+### Waschen ohne Weichspüler
+
+Weichspüler legt einen Film auf die Fasern. Baumwolle und Frottee saugen dann schlechter. Bei Schonern mit wasserdichter Membran kann Weichspüler die Schicht angreifen. Lass ihn deshalb weg.
+
+## Wie oft sollte man den Matratzenschoner waschen?
+
+Als Faustregel gilt: **etwa alle 4 bis 8 Wochen**. Das reicht im normalen Alltag, wenn die Bettwäsche regelmäßig gewechselt wird. Wie oft das bei Bezügen sinnvoll ist, steht im Ratgeber [Bettwäsche wechseln](/ratgeber/bettwaesche-wechseln-wie-oft-waschen).
+
+Häufiger waschen solltest du, wenn:
+
+- eine Hausstauballergie im Haushalt eine Rolle spielt
+- du nachts stark schwitzt
+- ein Haustier mit im Bett schläft
+- Babys oder kleine Kinder im Bett sind
+- etwas verschüttet wurde oder ein Missgeschick passiert ist
+
+Nach Flecken und Unfällen wäschst du den Schoner sofort. Tipps zur Pflege von Babytextilien findest du unter [Babykleidung waschen](/ratgeber/babywaesche-kinderkleidung-waschen).
+
+In einer Ferienwohnung wäschst du den Schoner nach jedem Gästewechsel, zusammen mit der Bettwäsche. Wie du die Wäsche dort organisierst, erklärt der Ratgeber [Ferienwohnung & Monteurzimmer](/ratgeber/ferienwohnung-monteurzimmer-waesche-organisieren). Für Betriebe mit mehreren Wohnungen gibt es die [Firmenkarte](/firmenkarte).
+
+Die Hinweise hier sind allgemeine Pflegehinweise, keine medizinischen Aussagen. Bei gesundheitlichen Fragen hilft eine Ärztin oder ein Arzt weiter.
+
+## Topper waschen: Meist nur der Bezug darf in die Maschine
+
+Ein Topper ist die dickere Auflage auf der Matratze. Oft hat er einen **abnehmbaren Bezug** und einen Kern aus Schaum, Visco (Memory), Gel oder Latex. Diese beiden Teile pflegst du getrennt.
+
+Der Bezug ist meist waschbar, oft bei 60 Grad, wenn das Etikett das erlaubt. Nimm keinen Weichspüler und schleudere moderat. Reißverschlüsse schließt du vorher, damit nichts am Stoff hakt.
+
+Der Kern gehört **nicht** in die Waschmaschine. Schaum, Visco, Gel und Latex saugen sich voll und trocknen innen kaum. Lüfte den Kern an einem gut belüfteten Ort, ohne pralle Sonne.
+
+Zieh den Bezug erst wieder auf, wenn er **komplett trocken** ist. Große oder dicke Bezüge ab etwa 140 cm Breite füllen eine Haushaltsmaschine nass schnell aus. Dann wird der Bezug nicht richtig gespült. Genau darum geht es im nächsten Abschnitt.
+
+## Große Matratzenschoner und Topperbezüge: Wenn die eigene Maschine zu klein ist
+
+Bei großen Schonern zählt das **Volumen**, nicht das Gewicht. Ein Schoner für 140×200 oder 180×200 cm ist leicht, braucht in der Trommel aber Platz zum Mitdrehen. Liegt er zusammengepresst, erreicht das Wasser nicht alle Stellen. Der Schoner wird schlecht gespült, und die Trommel kann beim Schleudern aus dem Gleichgewicht geraten.
+
+In der 7-kg-Trommel kann ein kleinerer Schoner passen, wenn oben eine Handbreit Platz bleibt. Große oder dicke Schoner, oder ein Schoner plus Bettwäsche, gehören in die **15-kg-Trommel**. Dort kann sich das Teil bewegen, und Waschmittelreste gehen besser raus.
+
+Wie du die Beladung einschätzt, steht im Ratgeber [Wie viel Wäsche passt in 7 kg / 15 kg?](/ratgeber/wie-viel-waesche-passt-in-7-kg-15-kg-trommel). Für Decken und Kissen gilt dasselbe Platzproblem, erklärt unter [Bettdecke & Kissen waschen](/ratgeber/bettdecke-kissen-waschen-grosse-waschmaschine). Bei Waschbar kostet die 7-kg-Maschine ab 4,50 € pro Waschgang, die 15-kg-Maschine ab 9,00 € pro Waschgang.
+
+**Große Teile?** Bei Waschbar in [Heidelberg](/heidelberg) und [Ludwigshafen](/ludwigshafen) wäschst du selbst in der 15-kg-Maschine und trocknest direkt vor Ort. Täglich 06:00–24:00 Uhr, ohne Termin.
+
+## Matratzenschoner trocknen: Trockner oder Luft?
+
+In den Trockner darf der Schoner nur, wenn das Etikett es erlaubt. Dann trocknest du bei **niedriger Temperatur**. Hohe Hitze kann Gummizüge ausleiern und eine Membran beschädigen. Welche Symbole was bedeuten, erklärt der Ratgeber [Was darf in den Trockner?](/ratgeber/trockner-was-darf-rein-pflegesymbole).
+
+Dicker Molton trocknet auf dem Ständer langsam. Im Winter bleibt die Wohnung oft länger feucht, wenn große Teile drinnen hängen. Mehr dazu unter [Wäsche trocknen im Winter](/ratgeber/waesche-trocknen-wohnung-schimmel-winter). Im Trockner vor Ort nimmst du den Schoner trocken wieder mit. Der Trockner kostet 2,00 € pro 10 Minuten, meist reichen 20–30 Minuten.
+
+Zieh den Schoner **nie feucht** wieder auf. Restfeuchte zwischen Schoner und Matratze trocknet schlecht und begünstigt Schimmel. Lieber einmal länger trocknen als das Bett zu früh beziehen.
+
+## Schritt für Schritt: Matratzenschoner waschen
+
+1. **Pflegeetikett lesen.** Temperatur, Trockner und Bleiche stehen dort. Das Etikett hat Vorrang.
+2. **Flecken vorbehandeln.** Blut mit kaltem Wasser auswaschen. Weitere Fleckenarten stehen unter [Flecken entfernen](/ratgeber/flecken-entfernen-hausmittel-vor-waschgang).
+3. **Locker falten, Gummizüge nach innen, Trommel nicht überladen.** Der Schoner muss sich bewegen können.
+4. **Temperatur und Programm nach Material wählen, kein Weichspüler.** Bei Membran schonend schleudern.
+5. **Trocknen lassen, bis er vollständig trocken ist.** Trockner nur laut Etikett, sonst an der Luft.
+6. **Erst dann wieder aufziehen.** So bleibt keine Feuchtigkeit auf der Matratze.
+
+## Typische Fehler
+
+- **Zu heiß bei Membran-Schonern.** Über 40 Grad kann die wasserdichte Schicht Schaden nehmen, wenn das Etikett nichts anderes sagt.
+- **Weichspüler.** Er mindert die Saugfähigkeit und kann die Membran angreifen.
+- **Hohe Trocknerhitze.** Gummi und Beschichtung leiden, der Schoner sitzt danach schlechter.
+- **Trommel überladen.** Der große Schoner wird nicht gespült und die Maschine läuft unruhig.
+- **Feucht wieder aufziehen.** Zwischen Schoner und Matratze bleibt Nässe stehen.
+- **Schaumkern vom Topper waschen.** Schaum, Visco, Gel und Latex gehören nicht in die Maschine.
+
+## Wo du Matratzenschoner und Topper in Heidelberg und Ludwigshafen wäschst
+
+Waschbar ist ein Selbstbedienungs-Waschsalon. Du wäschst und trocknest selbst, ohne Termin.
+
+- **Waschbar Heidelberg**, Rohrbacher Str. 83-85, 69115 Heidelberg
+- **Waschbar Ludwigshafen**, Prinzregentenstraße 60, 67063 Ludwigshafen am Rhein
+
+Beide Standorte sind täglich von 06:00 bis 24:00 Uhr geöffnet, auch an Sonn- und Feiertagen. Du brauchst keinen Termin. Die 15-kg-Maschine gibt großen Schonern und Topperbezügen Platz, Trockner stehen direkt daneben. Waschmittel und Weißspüler sind inklusive.
+
+Mit der **Mitgliedskarte** sparst du 10 % auf jeden Einkauf. Zeitlich begrenzt gibt es 6,50 € Startguthaben beim Kauf der Karte. Du kaufst sie im Waschsalon, und sie gilt in Heidelberg und in Ludwigshafen. Alle Infos stehen auf der Seite zur [Mitgliedskarte](/rabattkarte).
+
+Wenn du zum ersten Mal kommst, erklärt der Ratgeber [SB-Waschsalon: Der erste Besuch](/ratgeber/sb-waschsalon-erster-besuch-ablauf) den Ablauf.
+
+**Route planen:** [Waschbar Heidelberg](/heidelberg) und [Waschbar Ludwigshafen](/ludwigshafen). Die Mitgliedskarte findest du auf der Seite zur [Rabattkarte](/rabattkarte).
+
+## Häufige Fragen zum Matratzenschoner und Topper
+
+{{FAQ}}
+
+## Fazit
+
+Lies zuerst das Pflegeetikett, wähle die Temperatur nach dem Material und lass den Schoner vollständig trocknen, bevor er zurück aufs Bett kommt. Große Schoner und dicke Topperbezüge brauchen die große Trommel. Bei Waschbar wäschst du selbst in [Heidelberg](/heidelberg) und [Ludwigshafen](/ludwigshafen). Mit der [Mitgliedskarte](/rabattkarte) sparst du 10 % auf jeden Einkauf.`,
+  howto: {
+    name: "Matratzenschoner waschen",
+    steps: [
+      {
+        name: "Pflegeetikett lesen",
+        text: "Temperatur, Trockner und Bleiche stehen dort. Das Etikett hat Vorrang.",
+      },
+      {
+        name: "Flecken vorbehandeln",
+        text: "Blut mit kaltem Wasser auswaschen. Weitere Fleckenarten stehen unter Flecken entfernen.",
+      },
+      {
+        name: "Locker falten",
+        text: "Locker falten, Gummizüge nach innen, Trommel nicht überladen. Der Schoner muss sich bewegen können.",
+      },
+      {
+        name: "Temperatur und Programm wählen",
+        text: "Temperatur und Programm nach Material wählen, kein Weichspüler. Bei Membran schonend schleudern.",
+      },
+      {
+        name: "Vollständig trocknen",
+        text: "Trocknen lassen, bis er vollständig trocken ist. Trockner nur laut Etikett, sonst an der Luft.",
+      },
+      {
+        name: "Erst dann wieder aufziehen",
+        text: "Erst dann wieder aufziehen. So bleibt keine Feuchtigkeit auf der Matratze.",
+      },
+    ],
+  },
+  faqs: [
+    {
+      q: "Bei wie viel Grad wäscht man einen Matratzenschoner?",
+      a: "Das hängt vom Material ab. Baumwolle, Frottee und Baumwoll-Molton wäschst du meist bei 60 Grad. Schoner mit wasserdichter Membran und Kunstfaser meist bei höchstens 40 Grad, Bambus und Viskose oft bei 30 bis 40 Grad im Schonprogramm. Das Pflegeetikett hat immer Vorrang. Weichspüler lässt du weg.",
+    },
+    {
+      q: "Wie oft sollte man einen Matratzenschoner waschen?",
+      a: "Als Faustregel alle 4 bis 8 Wochen. Häufiger bei Hausstauballergie, starkem Schwitzen, Haustieren im Bett sowie bei Babys und kleinen Kindern. Nach verschütteten Getränken oder Missgeschicken wäschst du den Schoner sofort. In der Ferienwohnung gehört er nach jedem Gästewechsel in die Wäsche, zusammen mit der Bettwäsche.",
+    },
+    {
+      q: "Darf ein Matratzenschoner in den Trockner?",
+      a: "Nur wenn das Pflegeetikett den Trockner erlaubt, dann bei niedriger Temperatur. Hohe Hitze kann Gummizüge und eine Membran beschädigen. Dicker Molton trocknet an der Luft langsam. Zieh den Schoner erst wieder auf, wenn er komplett trocken ist, sonst bleibt Feuchtigkeit zwischen Schoner und Matratze.",
+    },
+    {
+      q: "Kann man einen Topper in der Waschmaschine waschen?",
+      a: "Meist nur den abnehmbaren Bezug, oft bei 60 Grad, wenn das Etikett das erlaubt. Ohne Weichspüler und mit moderatem Schleudern. Kerne aus Schaum, Visco, Gel oder Latex gehören nicht in die Maschine. Lüfte sie an einem gut belüfteten Ort. Den Bezug ziehst du erst wieder auf, wenn er vollständig trocken ist.",
+    },
+    {
+      q: "Darf ich Weichspüler für den Matratzenschoner verwenden?",
+      a: "Besser nicht. Weichspüler legt einen Film auf die Fasern, und Baumwolle oder Frottee saugen dann schlechter. Bei Schonern mit wasserdichter Membran kann Weichspüler die Schutzschicht angreifen. Wasche den Schoner deshalb ohne Weichspüler und dosiere das Waschmittel sparsam. Ein extra Spülgang hilft, wenn Rückstände bleiben.",
+    },
+    {
+      q: "Wo kann ich einen großen Matratzenschoner in Heidelberg oder Ludwigshafen waschen?",
+      a: "Bei Waschbar, einem Selbstbedienungs-Waschsalon: Du wäschst und trocknest selbst. In Heidelberg an der Rohrbacher Str. 83-85 und in Ludwigshafen an der Prinzregentenstraße 60. Große Schoner passen in die 15-kg-Maschine. Beide Standorte sind täglich von 06:00 bis 24:00 Uhr geöffnet, ohne Termin.",
+    },
+  ],
+});
+
 // Newest first on the Ratgeber index.
-export const decemberPosts: BlogPost[] = [waescherei, preise, ferienwohnung, gastronomie, salon];
+export const decemberPosts: BlogPost[] = [
+  matratzenschoner,
+  waescherei,
+  preise,
+  ferienwohnung,
+  gastronomie,
+  salon,
+];
